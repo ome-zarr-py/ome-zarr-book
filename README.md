@@ -33,6 +33,25 @@ uv lock
 uv export --format requirements.txt --no-hashes --no-annotate --no-dev --locked --no-header --output-file requirements.txt
 ```
 
+### Making a book release
+
+We are using using calendar-based versioning. The version format is YYYY.V where YYYY is the year and V is a version number starting at 0 with the first release of the year and incremented by 1 each subsequent release. The version number resets to 0 at the beginning of the calendar year (i.e., January 1).
+
+To make a release:
+1. Push a tag with the correct format (see format definition above).
+2. Make a release note on the [Github repo Releases](https://github.com/ome-zarr-py/ome-zarr-book/releases).
+3. Verify that the build has completed on the [Read the Docs dashboard](https://app.readthedocs.org/projects/ome-zarr-book/).
+4. Once the build has completed, verify that the new version is visible as the "Stable" version on [the book website](https://ome-zarr-book.readthedocs.io/en/stable/). Next verify that the new version is visible in the version switcher (bottom left-hand corner). The switcher is not visible on the home page, so visit one of the chapters to see it (e.g., ["Zarr and OME-Zarr"](https://ome-zarr-book.readthedocs.io/en/stable/storage/))
+
+### Updating the zenodo data
+
+To ensure old versions of the book continue to work, we version our [zenodo repository](https://zenodo.org/records/23980611) and reference specific versions of the data in the book examples. To update the data, do the following:
+
+1. Log into Zenodo and go to [our Zenodo repository](https://zenodo.org/records/23980611).
+2. Edit the entry as needed. Create a new version and release.
+3. The new version has a new DOI and new link. Update the links where relevant in the book.
+4. To avoid collisions between the new and old data, we set up pooch to extract the downloaded data into a version-specific folder. At every usage of pooch, update the `extract_dir` value to `ome-zarr-book_v<zenodo version>`. For example, if the version of the zenodo repository you want to target is v4, you would use `ome-zarr-book_v4`. For example, see [here](https://github.com/ome-zarr-py/ome-zarr-book/blob/c0f7175ae7be0e3ccafd04275b9b123daa8002e8/book/3-processing.md?plain=1#L42).
+
 ## Funding
 
 The creation of this project was funded by the [OSCARS project](https://oscars-project.eu/), which received funding from the European Commission’s Horizon Europe Research and Innovation programme under grant agreement No. 101129751.
