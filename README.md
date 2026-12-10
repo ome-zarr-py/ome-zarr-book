@@ -39,7 +39,7 @@ We are using calendar-based versioning. The version format is YYYY.V where YYYY 
 
 To make a release:
 1. Push a tag with the correct format (see format definition above).
-2. Make a release note on the [Github repo Releases](https://github.com/ome-zarr-py/ome-zarr-book/releases).
+2. Make a release note on the [Github repo Releases](https://github.com/ome-zarr-py/ome-zarr-book/releases). Add a direct link to the released version of the docs using the form: https://ome-zarr-book.readthedocs/en/YYYY.V/
 3. Verify that the build has completed on the [Read the Docs dashboard](https://app.readthedocs.org/projects/ome-zarr-book/).
 4. Once the build has completed, verify that the new version is visible as the "Stable" version on [the book website](https://ome-zarr-book.readthedocs.io/en/stable/). Next verify that the new version is visible in the version switcher (bottom right-hand corner). The switcher is not visible on the home page, so visit one of the chapters to see it (e.g., ["Zarr and OME-Zarr"](https://ome-zarr-book.readthedocs.io/en/stable/storage/))
 
