@@ -50,7 +50,7 @@ To ensure old versions of the book continue to work, we version our [zenodo repo
 1. Log into Zenodo and go to [our Zenodo repository](https://doi.org/10.5281/zenodo.23943324).
 2. Edit the entry as needed. Create a new version and release.
 3. The new version has a new DOI and new link. Update the links where relevant in the book.
-4. To avoid collisions between the new and old data, we set up pooch to extract the downloaded data into a version-specific folder. At every usage of pooch, update the `extract_dir` value to `ome-zarr-book-v<zenodo version>`. For example, if the version of the zenodo repository you want to target is v4, you would use `ome-zarr-book-v4`. For example, see [here](https://github.com/ome-zarr-py/ome-zarr-book/blob/c0f7175ae7be0e3ccafd04275b9b123daa8002e8/book/3-processing.md?plain=1#L42).
+4. To avoid collisions between the new and old data, we set up pooch to extract the downloaded data into a version-specific folder. At every usage of pooch, update the `extract_dir` value to `ome-zarr-book-v<zenodo version>`. For example, if the version of the zenodo repository you want to target is v4, you would use `ome-zarr-book-v4`. For example, see [the parallel processing chapter](https://github.com/ome-zarr-py/ome-zarr-book/blob/c0f7175ae7be0e3ccafd04275b9b123daa8002e8/book/3-processing.md?plain=1#L42).
 
 ## Funding
 
