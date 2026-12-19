@@ -37,13 +37,17 @@ To start with lets look at the simplest possible mapping from input chunks to ou
 First let's load the heart sample dataset again, but now from a `.zarr` version. Let's use `pooch` to download the file from Zenodo and un-zip it on our computer.
 
 ```{code-cell} ipython3
+:tags: [hide-output]
 import pooch
 
 extract_directory = "ome-zarr-book-v3"
-_ = pooch.retrieve(
+pooch.retrieve(
     url="doi:10.5281/zenodo.23980611/hoa_heart.zarr.zip",
     processor=pooch.Unzip(extract_dir=extract_directory)
 )
+```
+
+```{code-cell} ipython3
 zarr_path = pooch.os_cache("pooch") / extract_directory / "hoa_heart.zarr"
 print("Unzipped zarr path:", zarr_path)
 ```

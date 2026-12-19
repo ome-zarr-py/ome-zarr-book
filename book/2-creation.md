@@ -34,8 +34,11 @@ To begin this chapter, we'll look at how to create Zarr datasets. As a recap fro
 To start, let's load an example [Human Organ Atlas](https://human-organ-atlas.esrf.fr/) dataset of a human heart. We will use the python package [pooch](https://www.fatiando.org/pooch/latest/index.html) to download this `.tiff` file from [Zenodo](https://zenodo.org/records/23980611) onto our computer.
 
 ```{code-cell} ipython3
-# Download the dataset and return its local path
+:tags: [hide-output]
 file_path = pooch.retrieve(url="doi:10.5281/zenodo.23980611/hoa_heart.tiff")
+```
+
+```{code-cell} ipython3
 print("Dataset is at", file_path)
 ```
 
